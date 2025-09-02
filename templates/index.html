@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Comment Fetcher</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <i class="fab fa-youtube"></i>
+                <h1>YouTube Comment Explorer</h1>
+                <p>Discover and explore YouTube comments with style</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="search-section">
+                <div class="search-card">
+                    <h2><i class="fas fa-search"></i> Search for Videos</h2>
+                    <div class="search-form">
+                        <input type="text" id="searchInput" placeholder="Enter your search query..." class="search-input">
+                        <button id="searchBtn" class="search-btn">
+                            <i class="fas fa-search"></i>
+                            Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loading" class="loading" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>Searching YouTube...</p>
+            </div>
+
+            <div id="results" class="results" style="display: none;">
+                <div class="video-info-card">
+                    <h3><i class="fas fa-video"></i> Video Information</h3>
+                    <div class="video-info">
+                        <img id="videoThumbnail" src="" alt="Video thumbnail" class="video-thumbnail">
+                        <div class="video-details">
+                            <h4 id="videoTitle"></h4>
+                            <p id="videoChannel" class="channel-name"></p>
+                            <p id="videoPublished" class="published-date"></p>
+                            <p id="videoDescription" class="video-description"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comments-section">
+                    <h3><i class="fas fa-comments"></i> Comments <span id="commentCount" class="comment-count"></span></h3>
+                    <div id="commentsList" class="comments-list"></div>
+                </div>
+            </div>
+
+            <div id="error" class="error-message" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p id="errorText"></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
