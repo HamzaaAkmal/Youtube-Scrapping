@@ -10,6 +10,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Search functionality
     async function performSearch() {
         const query = searchInput.value.trim();
+        const numVideos = parseInt(document.getElementById('numVideos').value);
+
         if (!query) {
             showError('Please enter a search query!');
             return;
@@ -26,7 +28,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ query: query })
+                body: JSON.stringify({
+                    query: query,
+                    num_videos: numVideos
+                })
             });
 
             const data = await response.json();
@@ -35,7 +40,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 throw new Error(data.error || 'Search failed');
             }
 
-            displayResults(data);
+            displayBatchResults(data);
         } catch (error) {
             showError(error.message);
         } finally {
@@ -77,61 +82,84 @@ document.addEventListener('DOMContentLoaded', function() {
         errorDiv.style.display = 'none';
     }
 
-    // Display search results
-    function displayResults(data) {
-        // Update video information
-        document.getElementById('videoThumbnail').src = data.video_info.thumbnail;
-        document.getElementById('videoTitle').textContent = data.video_info.title;
-        document.getElementById('videoChannel').textContent = `by ${data.video_info.channel}`;
-        document.getElementById('videoPublished').textContent = formatDate(data.video_info.published_at);
-        document.getElementById('videoDescription').textContent = data.video_info.description;
+    // Display batch search results
+    function displayBatchResults(data) {
+        // Update summary stats
+        document.getElementById('totalVideos').textContent = data.total_videos;
+        document.getElementById('totalComments').textContent = data.total_comments;
+        document.getElementById('batchId').textContent = data.batch_id || 'N/A';
 
-        // Update comment count
-        document.getElementById('commentCount').textContent = `(${data.total_comments})`;
+        // Display videos
+        const videosContainer = document.getElementById('videosContainer');
+        videosContainer.innerHTML = '';
 
-        // Display comments
-        const commentsList = document.getElementById('commentsList');
-        commentsList.innerHTML = '';
-
-        if (data.comments.length === 0) {
-            commentsList.innerHTML = '<p class="no-comments">No comments found for this video.</p>';
-        } else {
-            data.comments.forEach((comment, index) => {
-                const commentCard = createCommentCard(comment, index);
-                commentsList.appendChild(commentCard);
-            });
-        }
+        data.videos.forEach((videoData, index) => {
+            const videoCard = createVideoBatchCard(videoData, index);
+            videosContainer.appendChild(videoCard);
+        });
 
         showResults();
     }
 
-    // Create comment card element
-    function createCommentCard(comment, index) {
+    // Create video batch card element
+    function createVideoBatchCard(videoData, index) {
         const card = document.createElement('div');
-        card.className = 'comment-card';
+        card.className = 'video-batch-card';
         card.style.animationDelay = `${index * 0.1}s`;
 
+        const video = videoData.video_info;
+        const comments = videoData.comments;
+
         card.innerHTML = `
-            <div class="comment-header">
-                <div class="comment-author">
-                    ${comment.author_profile ?
-                        `<img src="${comment.author_profile}" alt="${comment.author}" class="comment-avatar">` :
-                        '<div class="comment-avatar" style="background: var(--gradient); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">' + comment.author.charAt(0).toUpperCase() + '</div>'
-                    }
-                    <span>${comment.author}</span>
-                </div>
-                <div class="comment-meta">
-                    <span>${formatDate(comment.published_at)}</span>
-                    <div class="comment-likes">
-                        <i class="fas fa-heart"></i>
-                        <span>${comment.likes}</span>
+            <div class="video-header">
+                <img src="${video.thumbnail}" alt="${video.title}" class="video-thumbnail-batch">
+                <div class="video-header-content">
+                    <h4>${video.title}</h4>
+                    <p class="video-channel">by ${video.channel}</p>
+                    <div class="video-stats">
+                        <span><i class="fas fa-calendar"></i> ${formatDate(video.published_at)}</span>
+                        <span><i class="fas fa-comments"></i> ${comments.length} comments</span>
                     </div>
                 </div>
             </div>
-            <div class="comment-text">${comment.text}</div>
+            <div class="video-comments-section">
+                <h5><i class="fas fa-comment-dots"></i> Comments</h5>
+                <div class="video-comments-list">
+                    ${comments.length > 0 ?
+                        comments.slice(0, 10).map(comment => createCommentHTML(comment)).join('') :
+                        '<p class="no-comments">No comments available for this video.</p>'
+                    }
+                    ${comments.length > 10 ? `<p class="more-comments">... and ${comments.length - 10} more comments</p>` : ''}
+                </div>
+            </div>
         `;
 
         return card;
+    }
+
+    // Create comment HTML for batch display
+    function createCommentHTML(comment) {
+        return `
+            <div class="comment-card">
+                <div class="comment-header">
+                    <div class="comment-author">
+                        ${comment.author_profile ?
+                            `<img src="${comment.author_profile}" alt="${comment.author}" class="comment-avatar">` :
+                            '<div class="comment-avatar" style="background: var(--gradient); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">' + comment.author.charAt(0).toUpperCase() + '</div>'
+                        }
+                        <span>${comment.author}</span>
+                    </div>
+                    <div class="comment-meta">
+                        <span>${formatDate(comment.published_at)}</span>
+                        <div class="comment-likes">
+                            <i class="fas fa-heart"></i>
+                            <span>${comment.likes}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="comment-text">${comment.text.length > 150 ? comment.text.substring(0, 150) + '...' : comment.text}</div>
+            </div>
+        `;
     }
 
     // Format date for display

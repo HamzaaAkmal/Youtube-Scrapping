@@ -21,13 +21,27 @@
         <main class="main-content">
             <div class="search-section">
                 <div class="search-card">
-                    <h2><i class="fas fa-search"></i> Search for Videos</h2>
+                    <h2><i class="fas fa-search"></i> Batch Video Search</h2>
                     <div class="search-form">
-                        <input type="text" id="searchInput" placeholder="Enter your search query..." class="search-input">
+                        <div class="search-input-group">
+                            <input type="text" id="searchInput" placeholder="Enter your search query..." class="search-input">
+                            <div class="video-count-selector">
+                                <label for="numVideos">Videos:</label>
+                                <select id="numVideos" class="video-count-select">
+                                    <option value="5">5</option>
+                                    <option value="10" selected>10</option>
+                                    <option value="15">15</option>
+                                    <option value="20">20</option>
+                                </select>
+                            </div>
+                        </div>
                         <button id="searchBtn" class="search-btn">
                             <i class="fas fa-search"></i>
-                            Search
+                            Search Videos
                         </button>
+                    </div>
+                    <div class="search-info">
+                        <p><i class="fas fa-info-circle"></i> This will search for multiple videos and fetch comments from each one</p>
                     </div>
                 </div>
             </div>
@@ -38,23 +52,25 @@
             </div>
 
             <div id="results" class="results" style="display: none;">
-                <div class="video-info-card">
-                    <h3><i class="fas fa-video"></i> Video Information</h3>
-                    <div class="video-info">
-                        <img id="videoThumbnail" src="" alt="Video thumbnail" class="video-thumbnail">
-                        <div class="video-details">
-                            <h4 id="videoTitle"></h4>
-                            <p id="videoChannel" class="channel-name"></p>
-                            <p id="videoPublished" class="published-date"></p>
-                            <p id="videoDescription" class="video-description"></p>
+                <div class="batch-summary">
+                    <h3><i class="fas fa-chart-bar"></i> Search Results Summary</h3>
+                    <div class="summary-stats">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalVideos">0</div>
+                            <div class="stat-label">Videos Found</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalComments">0</div>
+                            <div class="stat-label">Total Comments</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="batchId">-</div>
+                            <div class="stat-label">Batch ID</div>
                         </div>
                     </div>
                 </div>
 
-                <div class="comments-section">
-                    <h3><i class="fas fa-comments"></i> Comments <span id="commentCount" class="comment-count"></span></h3>
-                    <div id="commentsList" class="comments-list"></div>
-                </div>
+                <div id="videosContainer" class="videos-container"></div>
             </div>
 
             <div id="error" class="error-message" style="display: none;">
