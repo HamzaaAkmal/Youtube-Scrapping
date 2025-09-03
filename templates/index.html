@@ -16,6 +16,10 @@
                 <h1>YouTube Comment Explorer</h1>
                 <p>Discover and explore YouTube comments with style</p>
             </div>
+            <nav class="nav-links">
+                <a href="/" class="nav-link active"><i class="fas fa-search"></i> Search Videos</a>
+                <a href="/cleaner" class="nav-link"><i class="fas fa-broom"></i> Clean Comments</a>
+            </nav>
         </header>
 
         <main class="main-content">
@@ -35,10 +39,11 @@
                                 </select>
                             </div>
                         </div>
-                        <button id="searchBtn" class="search-btn">
+                        <button id="searchBtn" class="search-btn" onclick="console.log('Inline click works!'); alert('Search button clicked!');">
                             <i class="fas fa-search"></i>
                             Search Videos
                         </button>
+                        <button onclick="alert('Test button works!')" style="margin-left: 10px;">Test Button</button>
                     </div>
                     <div class="search-info">
                         <p><i class="fas fa-info-circle"></i> This will search for multiple videos and fetch comments from each one</p>
@@ -64,6 +69,14 @@
                             <div class="stat-label">Total Comments</div>
                         </div>
                         <div class="stat-card">
+                            <div class="stat-number" id="uniqueComments">0</div>
+                            <div class="stat-label">Unique Comments</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalReplies">0</div>
+                            <div class="stat-label">Total Replies</div>
+                        </div>
+                        <div class="stat-card">
                             <div class="stat-number" id="batchId">-</div>
                             <div class="stat-label">Batch ID</div>
                         </div>
@@ -80,6 +93,6 @@
         </main>
     </div>
 
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/simple_test.js') }}"></script>
 </body>
 </html>

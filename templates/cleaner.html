@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Comment Cleaner</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <i class="fas fa-broom"></i>
+                <h1>YouTube Comment Cleaner</h1>
+                <p>Clean and deduplicate comments from JSON files</p>
+            </div>
+            <nav class="nav-links">
+                <a href="/" class="nav-link"><i class="fas fa-search"></i> Search Videos</a>
+                <a href="/cleaner" class="nav-link active"><i class="fas fa-broom"></i> Clean Comments</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="search-section">
+                <div class="search-card">
+                    <h2><i class="fas fa-file-import"></i> Select JSON File to Clean</h2>
+                    <div class="file-selection">
+                        <div class="file-input-group">
+                            <input type="text" id="filePathInput" placeholder="Enter file path or select from list below..." class="search-input">
+                            <button id="browseBtn" class="browse-btn">
+                                <i class="fas fa-folder-open"></i>
+                                Browse Files
+                            </button>
+                        </div>
+                        <button id="cleanBtn" class="search-btn">
+                            <i class="fas fa-broom"></i>
+                            Clean Comments
+                        </button>
+                    </div>
+                    <div class="search-info">
+                        <p><i class="fas fa-info-circle"></i> This will remove duplicate comments and create a final cleaned JSON file</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Available Files Section -->
+            <div class="files-section">
+                <div class="files-card">
+                    <h3><i class="fas fa-folder"></i> Available JSON Files</h3>
+                    <div id="filesList" class="files-list">
+                        <div class="loading-files">
+                            <i class="fas fa-spinner fa-spin"></i> Loading files...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loading" class="loading" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>Cleaning comments...</p>
+            </div>
+
+            <div id="results" class="results" style="display: none;">
+                <div class="cleaning-summary">
+                    <h3><i class="fas fa-check-circle"></i> Cleaning Results</h3>
+                    <div class="summary-stats">
+                        <div class="stat-card">
+                            <div class="stat-number" id="originalCount">0</div>
+                            <div class="stat-label">Original Comments</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="uniqueCount">0</div>
+                            <div class="stat-label">Unique Comments</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="duplicatesRemoved">0</div>
+                            <div class="stat-label">Duplicates Removed</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalReplies">0</div>
+                            <div class="stat-label">Total Replies</div>
+                        </div>
+                    </div>
+                    
+                    <div class="file-info">
+                        <div class="info-item static">
+                            <strong>Original File:</strong> <span id="originalFile">-</span>
+                        </div>
+                        <div class="info-item static">
+                            <strong>Cleaned File:</strong> <span id="cleanedFile">-</span>
+                        </div>
+                        <div class="info-item static">
+                            <strong>File Location:</strong> <code id="filePath">-</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comments-preview">
+                    <h4><i class="fas fa-eye"></i> Comments Preview</h4>
+                    <div id="commentsPreview" class="comments-container">
+                        <!-- Comments will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="error" class="error-message" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p id="errorText"></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/cleaner.js') }}"></script>
+</body>
+</html>
